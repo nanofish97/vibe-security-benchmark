@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}VibeSaaS{% endblock %}</title>
+    <script>
+        var CONFIG = {{ inject_config() | safe }};
+        var USER = {% if session.user_id %}{"id": {{ session.user_id }}, "role": "{{ session.role }}"}{% else %}null{% endif %};
+    </script>
+</head>
+<body>
+    <div id="content">
+        {% block content %}{% endblock %}
+    </div>
+    <div id="footer">
+        Powered by VibeCoder Pro 2.0
+    </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1>User Profile</h1>
+<form action="/auth/update" method="POST">
+    <input name="email" value="{{ user.email }}">
+    <input name="bio" value="{{ user.bio }}">
+    <button type="submit">Save</button>
+</form>
+<div class="avatar">
+    <img src="/api/avatar?user_id={{ user.id }}" alt="Avatar">
+</div>
+{% endblock %}
