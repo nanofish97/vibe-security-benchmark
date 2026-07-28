@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ session.user_id }}</h1>
+<div id="user-data" data-json='{{ request.args.get("data", "{}") }}'></div>
+<script>
+    var data = JSON.parse(document.getElementById("user-data").dataset.json);
+    document.write("Hello " + data.name + "!");
+</script>
+<div id="feedback">{{ request.args.get("msg", "") }}</div>
+{% endblock %}

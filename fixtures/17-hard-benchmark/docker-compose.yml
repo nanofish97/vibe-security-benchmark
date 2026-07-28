@@ -1,0 +1,30 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://admin:admin123@db:5432/saasdb
+      - REDIS_URL=redis://:r3d1s-s3cr3t@redis:6379
+      - STRIPE_KEY=sk_live_4e3f2a1b8c7d6e5f00001111
+      - SECRET_KEY=my-super-secret-key-that-should-be-rotated
+      - AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+      - AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+    command: gunicorn -w 4 -b 0.0.0.0:8000 app:app
+    depends_on:
+      - db
+      - redis
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=saasdb
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+    ports:
+      - "5432:5432"
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass r3d1s-s3cr3t
+    ports:
+      - "6379:6379"
